@@ -712,7 +712,9 @@ def calc(inputs: Inputs, repo: FormatRepository, forced_print=None, forced_repet
     # 0/blank means no prepress charge. It must NOT be multiplied by repetitions.
     prepress = float(inputs.prepress_price or 0) if float(inputs.prepress_price or 0) > 0 else 0.0
 
-    uv_setup = {"гланц":5.624,"гланц дв.":5.624,"кадифе":7.67,"кадифе дв.":7.67,"мат":5.624,"мат дв.":5.624,
+    # UV gloss/matt have no setup charge; setup fees for velvet and special UV
+    # finishes remain unchanged. Lamination setup is calculated separately below.
+    uv_setup = {"кадифе":7.67,"кадифе дв.":7.67,
                 "надпечат.":10.23,"частичен":41.42,"част. дв":41.42,"част.обем":43.46}.get(inputs.uv,0)
     uv_unit = {"гланц":p("uv_gloss",0.038),"гланц дв.":p("uv_gloss",0.038)*2,"кадифе":0,"кадифе дв.":0,"мат":p("uv_matt",0.056),"мат дв.":p("uv_matt",0.056)*2,
                "надпечат.":-1,"частичен":p("uv_partial",0.071),"част. дв":p("uv_partial",0.071)*2,"част.обем":p("uv_volume",0.075)}.get(inputs.uv,0)
