@@ -325,12 +325,12 @@ DEFAULT_PRICES = {
     "electric_монтаж_плакат": 2.56,
     "electric_монтаж_страниране": 0.25,
     "electric_монтаж_флаери": 1.28,
-    "uv_гланц": 0.028, "uv_гланц_подготовка": 5.624,
+    "uv_гланц": 0.038, "uv_гланц_подготовка": 5.624,
     "uv_мат": 0.056, "uv_мат_подготовка": 5.624,
     "uv_частичен": 0.071, "uv_частичен_подготовка": 41.42,
     "uv_част. дв": 0.142, "uv_част. дв_подготовка": 41.42,
     "uv_част.обем": 0.075, "uv_част.обем_подготовка": 43.46,
-    "lamination_гланц": 0.051, "lamination_гланц_подготовка": 5.624,
+    "lamination_гланц": 0.053, "lamination_гланц_подготовка": 5.624,
     "lamination_кадифе": 0.2, "lamination_кадифе_подготовка": 7.67,
     "lamination_мат": 0.064, "lamination_мат_подготовка": 5.624,
     "calender_per_sheet": 0.025,
@@ -714,13 +714,13 @@ def calc(inputs: Inputs, repo: FormatRepository, forced_print=None, forced_repet
 
     uv_setup = {"гланц":5.624,"гланц дв.":5.624,"кадифе":7.67,"кадифе дв.":7.67,"мат":5.624,"мат дв.":5.624,
                 "надпечат.":10.23,"частичен":41.42,"част. дв":41.42,"част.обем":43.46}.get(inputs.uv,0)
-    uv_unit = {"гланц":p("uv_gloss",0.028),"гланц дв.":p("uv_gloss",0.028)*2,"кадифе":0,"кадифе дв.":0,"мат":p("uv_matt",0.056),"мат дв.":p("uv_matt",0.056)*2,
+    uv_unit = {"гланц":p("uv_gloss",0.038),"гланц дв.":p("uv_gloss",0.038)*2,"кадифе":0,"кадифе дв.":0,"мат":p("uv_matt",0.056),"мат дв.":p("uv_matt",0.056)*2,
                "надпечат.":-1,"частичен":p("uv_partial",0.071),"част. дв":p("uv_partial",0.071)*2,"част.обем":p("uv_volume",0.075)}.get(inputs.uv,0)
     if uv_unit > 0: uv = (clean + 70) * uv_unit + uv_setup
     elif uv_unit < 0: uv = 5 * max(1, math.floor(clean/1001)) + uv_setup
     else: uv = 0
 
-    lam_unit = {"гланц":p("lam_gloss",0.051),"гланц дв.":p("lam_gloss",0.051)*2,"кадифе":p("lam_velvet",0.2),"кадифе дв.":p("lam_velvet",0.2)*2,"мат":p("lam_matt",0.064),"мат дв.":p("lam_matt",0.064)*2}.get(inputs.lamination,0)
+    lam_unit = {"гланц":p("lam_gloss",0.053),"гланц дв.":p("lam_gloss",0.053)*2,"кадифе":p("lam_velvet",0.2),"кадифе дв.":p("lam_velvet",0.2)*2,"мат":p("lam_matt",0.064),"мат дв.":p("lam_matt",0.064)*2}.get(inputs.lamination,0)
     lam_setup = {"гланц":5.624,"гланц дв.":5.624,"кадифе":7.67,"кадифе дв.":7.67,"мат":5.624,"мат дв.":5.624}.get(inputs.lamination,0)
     lamination = (clean + 70) * lam_unit + lam_setup if lam_unit else 0
 
@@ -793,8 +793,8 @@ def calc(inputs: Inputs, repo: FormatRepository, forced_print=None, forced_repet
     else: folding=0
 
     die = 0
-    if inputs.die_cut == "щанцов": die=0.031*(clean+50)+8
-    elif inputs.die_cut == "½ щанцов": die=(0.033*(clean+50))*2+8
+    if inputs.die_cut == "щанцов": die=0.032*(clean+50)+8
+    elif inputs.die_cut == "½ щанцов": die=(0.034*(clean+50))*2+8
     elif inputs.die_cut == "преге": die=mround(0.07*23*12*1.28,5)
     elif inputs.die_cut == "преге+": die=mround(mround(0.07*23*12*1.28,5)*2,5.5)
 
