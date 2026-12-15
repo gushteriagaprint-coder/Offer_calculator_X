@@ -2273,12 +2273,24 @@ class App(tk.Tk):
 
     def _calendar_recalc_diag(self, *args):
         try:
-            # При автоматичен режим размноженията винаги следват размера и печатния формат.
+            # Синхронизираме размноженията към изчислението и при двата режима:
+            # автоматичният следва формата, ръчният чете текущото ръчно поле.
             mode=self._cvar('repetition_mode','Автоматично').get() or 'Автоматично'
-            if mode=='Автоматично' and not getattr(self,'_calendar_syncing_repetitions',False):
+            if not getattr(self,'_calendar_syncing_repetitions',False):
                 self._calendar_syncing_repetitions=True
                 try:
-                    self._sync_calendar_repetitions()
+                    if mode=='Автоматично':
+                        self._sync_calendar_repetitions()
+                    else:
+                        manual=self._cvar('repetitions_manual','2').get().strip()
+                        try:
+                            reps=float(manual.replace(',','.'))
+                        except Exception:
+                            reps=0
+                        target=str(reps) if reps else ''
+                        stored=self._cvar('repetitions','').get()
+                        if stored != target:
+                            self._cvar('repetitions','').set(target)
                 finally:
                     self._calendar_syncing_repetitions=False
             pages=float(self._cvar('pages','').get().replace(',','.')) if self._cvar('pages','').get() else 0
